@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Административная панель</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/custom.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#metrics">
+        <img class="avatar rounded-circle" src="images/avatar.svg" alt="Аватар пользователя" width="32" height="32">
+        Панель управления
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#metrics">Показатели</a></li>
+          <li class="nav-item"><a class="nav-link" href="#actions">Операции</a></li>
+          <li class="nav-item"><a class="nav-link" href="#chart">График</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <section id="metrics" class="mb-4" aria-labelledby="metrics-title">
+      <h1 id="metrics-title" class="h3 mb-3">Показатели</h1>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 text-body-secondary mb-2">Пользователи</h3>
+              <p class="metric-card__value mb-0">128</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 text-body-secondary mb-2">Заявки</h3>
+              <p class="metric-card__value mb-0" id="requestsValue">43</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 text-body-secondary mb-2">Ошибки</h3>
+              <p class="metric-card__value mb-0">3</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="h6 text-body-secondary mb-2">Готовность</h3>
+              <p class="metric-card__value mb-0">92%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions" class="mb-4" aria-labelledby="actions-title">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <h2 id="actions-title" class="h4 mb-0">Последние операции</h2>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="compactSwitch">
+          <label class="form-check-label" for="compactSwitch" id="compactLabel">Компактный режим: выкл</label>
+        </div>
+      </div>
+
+      <form class="mb-3" role="search" onsubmit="return false">
+        <label for="tableSearch" class="form-label">Поиск по таблице</label>
+        <input type="search" class="form-control" id="tableSearch" placeholder="Например, Операция 3" aria-describedby="tableSearchHelp">
+        <div id="tableSearchHelp" class="form-text">Введите часть названия или статуса.</div>
+      </form>
+
+      <div class="table-responsive bg-white rounded shadow-sm">
+        <table class="table table-hover align-middle mb-0" id="actionsTable">
+          <caption class="visually-hidden">Последние операции и их статусы</caption>
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">Действие</th>
+              <th scope="col">Статус</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+              <tr data-row>
+                <th scope="row">1</th>
+                <td>Операция 1</td>
+                <td><span class="badge text-bg-primary">В работе</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">2</th>
+                <td>Операция 2</td>
+                <td><span class="badge text-bg-success">Готово</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">3</th>
+                <td>Операция 3</td>
+                <td><span class="badge text-bg-secondary">Новая</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">4</th>
+                <td>Операция 4</td>
+                <td><span class="badge text-bg-primary">В работе</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">5</th>
+                <td>Операция 5</td>
+                <td><span class="badge text-bg-success">Готово</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">6</th>
+                <td>Операция 6</td>
+                <td><span class="badge text-bg-secondary">Новая</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">7</th>
+                <td>Операция 7</td>
+                <td><span class="badge text-bg-primary">В работе</span></td>
+              </tr>
+              <tr data-row>
+                <th scope="row">8</th>
+                <td>Операция 8</td>
+                <td><span class="badge text-bg-success">Готово</span></td>
+              </tr>
+            <tr id="emptyRow" class="d-none">
+              <td colspan="3" class="text-center text-body-secondary py-3">Ничего не найдено</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="chart" class="mb-4" aria-labelledby="chart-title">
+      <h2 id="chart-title" class="h4 mb-3">График</h2>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <img class="img-fluid rounded" src="images/chart.svg" alt="Схематичное изображение графика панели" width="900" height="520">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-light py-3">
+    <div class="container">
+      <p class="mb-0">Практическая работа №3. Технологии разработки программного обеспечения.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

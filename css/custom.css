@@ -1,0 +1,29 @@
+/* Собственные стили только для деталей, которые неудобно собирать utility-классами Bootstrap */
+
+body {
+  background-color: #f5f7fb;
+}
+
+/* Аватар в шапке */
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+}
+
+/* Крупное число в карточке показателя */
+.metric-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Область уведомлений не перекрывает клики по странице вне самих toast */
+.toast-container {
+  z-index: 1100;
+}
+
+/* Подсказка под полем поиска чуть ближе к полю */
+.form-text {
+  margin-top: 0.25rem;
+}
